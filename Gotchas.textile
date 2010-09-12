@@ -1,0 +1,12 @@
+h2. attr_accessible
+
+If you're declaring acts_as_nested_set on a class that defines attr_accessible, you'll get a "Declare either attr_protected or attr_accessible" error unless you define the attr_accessible _before_ acts_as_nested_set as follows:
+
+<pre>
+<code>
+class Category < ActiveRecord::Base
+    attr_accessible :name, :description ...
+    acts_as_nested_set
+end
+</code>
+</pre>
