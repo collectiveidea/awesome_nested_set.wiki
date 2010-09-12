@@ -14,6 +14,9 @@ h3. Basic Usage
 
 Now you should have something that resembles this: @+ science    |__ physics    |____ gravity@
 
+h3. Advanced Usage
+* Accessing levels without a hit to the db: @Category.each_level(Category.root_and_descendants).each do |category, level| ... end@
+
 h2. Accessing the data:
 
 | **Class methods:** |			|
