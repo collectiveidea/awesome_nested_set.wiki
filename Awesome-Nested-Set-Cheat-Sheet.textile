@@ -12,9 +12,7 @@ h3. Basic Usage
 
 Now you should have something that resembles this:
 
-@+ science@
-@    |__ physics@
-@    |____ gravity@
+@+ science    |__ physics    |____ gravity@
 
 
 Accessing the data:
