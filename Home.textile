@@ -1,1 +1,3 @@
-Welcome to the awesome_nested_set wiki!
+Can someone post an example on how to add a node as a child. There are multiple trees (parents) in the table
+
+Thanks
