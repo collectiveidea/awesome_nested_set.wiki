@@ -36,7 +36,7 @@ h2. Accessing the data:
 | @my_cat.child?@			 | true if this is a child node. It has a parent.				|
 | @my_cat.is_ancestor_of?(obj)@		 | true if nested by any obj						|
 | @my_cat.is_or_is_ancestor_of?(obj)@	 | true if nested by any obj or self is obj				|
-| @my_cat.is_descendent_of?(obj)@	 | true if self is nested under obj					|
-| @my_cat.is_or_is_descendent_of?(obj)@	 | true if self is nested under obj or self is obj			|
+| @my_cat.is_descendant_of?(obj)@	 | true if self is nested under obj					|
+| @my_cat.is_or_is_descendant_of?(obj)@	 | true if self is nested under obj or self is obj			|
 | @my_cat.leaf?@			 | true if this is a leaf node. It has no children.				|
 
