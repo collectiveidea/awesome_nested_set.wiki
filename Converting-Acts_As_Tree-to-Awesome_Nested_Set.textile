@@ -2,6 +2,7 @@ To convert a table that is established as a tree using acts_as_tree to an awesom
 
 # Install the awesome_nested_set plugin.
 # Generate, edit and run a migration to add the columns `lft` and `rgt` to your Model.  The column `parent_id` should already exist +and be populated+ with your tree relationships.
+# if you used acts_as_ordered_tree plugin you need to change your parent_id column "0" values to NULL in the database
 # In either the console, or a controller action, simply execute YourModel.rebuild!
 
 This will send the plugin through your table and populate the `lft` and `rgt` columns with the appropriate values.
