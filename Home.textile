@@ -1,4 +1,4 @@
-h2.before destroy not working correctly
+h2. before destroy not working correctly
 
 I'm using before_destroy to test the presence of children in a class using awesome_nested_set, but all the children are destroyed before before_destroy is called.  Any suggestions on a fix or a way around this?
 
