@@ -1,0 +1,3 @@
+It should be noted that the included Rake tasks will fail without the gems rcov and multi_rails. 
+
+-- Jason Whittle
