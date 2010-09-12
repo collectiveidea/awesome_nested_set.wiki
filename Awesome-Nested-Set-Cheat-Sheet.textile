@@ -1,27 +1,34 @@
 h2. Awesome Nested Set Cheat Sheet
 
-__ Stolen from "Bear Den Design's post":http://beardendesigns.com/blogs/permalink/56 __
+_(Based on "Bear Den Design's post":http://beardendesigns.com/blogs/permalink/56 )_
 
 h3. Basic Usage
 
-* Create a root node: 
-  @my_root = Category.create! :name => ‘root’@
+* Create a root node: @ science = Category.create!(:name => ‘Science’) @
 
 * Put a new thing inside this root node:
-  @ my_new_thing = Category.create! :name => ‘Chair’ my_new_thing.move_to_child_of my_root @
 
-* Put a “new” new thing inside this “new_thing” node:
-  @ my_2nd_new_thing = Category.create! :name => ‘Chair’ my_2nd_new_thing.move_to_child_of my_new_thing @
+ @ physics = Category.create!(:name => ‘Physics’)@
+
+ @ physics.move_to_child_of(science) @
+
+* Put another inside this “physics” node:
+
+ @ gravity = Category.create!(:name => ‘Gravity’)@
+
+ @gravity.move_to_child_of(physics) @
 
 Now you should have something that resembles this:
-@+ root |_ my_new_thing |_____________ my_2nd_new_thing@
 
-_(see original for Gratuitous picture of dog, Ella.)_
+@+ science@
+
+@    |__ physics@
+
+@    |____ gravity@
+
+
 
 Accessing the data:
-
-table{border:0px solid gray}
-
 | **Class methods:** | |
 | @Category.root@                       | returns the first root node |
 | @Category.roots@                      | returns all root nodes      |
