@@ -10,6 +10,8 @@ h3. Basic Usage
 
 * Put another inside this “physics” node: @gravity = Category.create!(:name => ‘Gravity’)      gravity.move_to_child_of(physics)@
 
+* Reload your root node: @science.reload!
+
 Now you should have something that resembles this: @+ science    |__ physics    |____ gravity@
 
 h2. Accessing the data:
