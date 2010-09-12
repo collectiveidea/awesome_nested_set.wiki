@@ -27,8 +27,8 @@ Now you should have something that resembles this:
 @    |____ gravity@
 
 
-
 Accessing the data:
+
 | **Class methods:** | |
 | @Category.root@                       | returns the first root node |
 | @Category.roots@                      | returns all root nodes      |
