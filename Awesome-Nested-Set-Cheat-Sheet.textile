@@ -5,25 +5,13 @@ _(Based on "Bear Den Design's post":http://beardendesigns.com/blogs/permalink/56
 h3. Basic Usage
 
 * Create a root node: @ science = Category.create!(:name => ‘Science’) @
-
-* Put a new thing inside this root node:
-
- @ physics = Category.create!(:name => ‘Physics’)@
-
- @ physics.move_to_child_of(science) @
-
-* Put another inside this “physics” node:
-
- @ gravity = Category.create!(:name => ‘Gravity’)@
-
- @gravity.move_to_child_of(physics) @
+* Put a new thing inside this root node: @ physics = Category.create!(:name => ‘Physics’)       physics.move_to_child_of(science) @
+* Put another inside this “physics” node: @ gravity = Category.create!(:name => ‘Gravity’)      gravity.move_to_child_of(physics) @
 
 Now you should have something that resembles this:
 
 @+ science@
-
 @    |__ physics@
-
 @    |____ gravity@
 
 
