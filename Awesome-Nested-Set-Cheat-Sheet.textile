@@ -14,8 +14,7 @@ Now you should have something that resembles this:
 
 @+ science    |__ physics    |____ gravity@
 
-
-Accessing the data:
+h2. Accessing the data:
 
 | **Class methods:** | |
 | @Category.root@                       | returns the first root node |
