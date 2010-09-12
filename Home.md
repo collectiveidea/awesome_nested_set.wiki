@@ -1,0 +1,1 @@
+Welcome to the awesome_nested_set wiki!
