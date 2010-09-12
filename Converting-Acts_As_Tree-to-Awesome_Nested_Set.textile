@@ -1,0 +1,9 @@
+To convert a table that is established as a tree using acts_as_tree to an awesome_nested_set is a relatively simple process.
+
+# Install the awesome_nested_set plugin.
+# Generate, edit and run a migration to add the columns `lft` and `rgt` to your Model.  The column `parent_id` should already exist +and be populated+ with your tree relationships.
+# In either the console, or a controller action, simply execute YourModel.rebuild!
+
+This will send the plugin through your table and populate the `lft` and `rgt` columns with the appropriate values.
+
+Thanks for writing an excellent plugin and providing this simple feature.  I hope these instructions will make someones transfer a lot easier!
