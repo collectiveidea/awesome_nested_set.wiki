@@ -1,29 +1,49 @@
-h2. Awesome Nested Set Cheat Sheet
-
 _(Based on "Bear Den Design's post":http://beardendesigns.com/blogs/permalink/56 )_
 
 h3. Basic Usage
 
-* Create a root node: @science = Category.create!(:name => ‘Science’)@
+Create a root node:
 
-* Put a new thing inside this root node: @physics = Category.create!(:name => ‘Physics’)       physics.move_to_child_of(science)@
+<pre><code>science = Category.create!(:name => 'Science')</code></pre>
 
-* Put another inside this “physics” node: @gravity = Category.create!(:name => ‘Gravity’)      gravity.move_to_child_of(physics)@
+Put a new thing inside this root node:
 
-* Reload your root node: @science.reload@
+<pre><code>physics = Category.create!(:name => 'Physics')
+physics.move_to_child_of(science)</pre>
 
-Now you should have something that resembles this: @+ science    |__ physics    |____ gravity@
+Put another thing inside the "physics" node:
+
+<pre><code>gravity = Category.create!(:name => ‘Gravity’)
+gravity.move_to_child_of(physics)</pre></code>
+
+Reload the root node: 
+
+<pre><code>science.reload</code></pre>
+
+Now you should have something that resembles this:
+
+<pre><code>- science
+  '-- physics
+      '-- gravity</code></pre>
 
 h3. Advanced Usage
-* Accessing levels without a hit to the db: @Category.each_with_level(Category.root.self_and_descendants) do |category, level| ... end@
 
-h2. Accessing the data:
+Accessing levels without a hit to the db:
 
-| **Class methods:** |			|
+<pre><code>Category.each_with_level(Category.root.self_and_descendants) do |category, level|
+  ...
+end</pre></code>
+
+h2. Accessing Data
+
+h3. Class methods
+
 | @Category.root@			| the first root node			|
 | @Category.roots@			| all root nodes			|
-| **Instance methods** |			                                                        |
-| @my_cat.root@				 | root for this node.								|
+
+h3. Instance methods
+
+| @my_cat.root@				 | root for this node.							|
 | @my_cat.level@			 | the level of this object in the tree. root = 0			|
 | @my_cat.parent@			 | the node's immediate parent						|
 | @my_cat.children@			 | array of immediate children (just those in the next level).		|
@@ -34,12 +54,13 @@ h2. Accessing the data:
 | @my_cat.descendants@			 | array of all children, childrens' children, etc., excluding self.	|
 | @my_cat.self_and_descendants@		 | array of all children, childrens' children, etc., including self.	|
 | @my_cat.leaves@			 | array of all descendants that have no children.			|
-| **Instance methods: Tests** |	(these don't need to hit the DB to respond)                                             |
-| @my_cat.root?@			 | true if this is a root node							|
-| @my_cat.child?@			 | true if this is a child node. It has a parent.				|
+
+h3. Instance methods: Predicates (these don't need to hit the DB to respond)
+
+| @my_cat.root?@			 | true if this is a root node						|
+| @my_cat.child?@			 | true if this is a child node. It has a parent.			|
 | @my_cat.is_ancestor_of?(obj)@		 | true if nested by any obj						|
 | @my_cat.is_or_is_ancestor_of?(obj)@	 | true if nested by any obj or self is obj				|
 | @my_cat.is_descendant_of?(obj)@	 | true if self is nested under obj					|
 | @my_cat.is_or_is_descendant_of?(obj)@	 | true if self is nested under obj or self is obj			|
-| @my_cat.leaf?@			 | true if this is a leaf node. It has no children.				|
-
+| @my_cat.leaf?@			 | true if this is a leaf node. It has no children.			|
