@@ -39,3 +39,6 @@ My form
 
 
 You can further adapt this with jQuery to make it easy to add/remove new entries, this is covered by Ryan in his Railscast.
+
+## Firefox gotcha
+http://stackoverflow.com/questions/6449323/using-awesome-nested-set-dynamically-adding-extra-children/6510808#6510808
