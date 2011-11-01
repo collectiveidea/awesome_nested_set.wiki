@@ -30,7 +30,7 @@ In your helper (based on the each_with_level class method) put:
        if path.include?(o.parent_id)
          # remove wrong wrong tailing paths elements
          while path.last != o.parent_id
-           last = path.pop
+           path.pop
            output += "\n</ul>"
          end
        else
@@ -42,9 +42,11 @@ In your helper (based on the each_with_level class method) put:
    end
    #pop off unfinished paths elements
    while path.length > 1
-     last = path.pop
+     path.pop
      output += "\n</ul>"
    end
    output += "\n</ul>"
    return output.html_safe
  end
+
+
