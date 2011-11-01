@@ -1,24 +1,24 @@
-There isn't any helper that generates nested <ul>, <li> tags for you, but you can create your own off this customized example.
+There isn't any helper that generates nested <ul>, <li> tags for you, but you can create your own off this example.
 
-No recursion required, I created this helper based on the each_with_level class method.
 
-In your controller put:
+In your controller:
 
    def index
+     #one hit to DB, brings back all associated comments
      @sketchbook_comments = @artist.sketchbook_comments.order('lft ASC')
    end
  
-In your view put:
+In your view, use nested_li helper which generates <ul> and <li> tags for you:
 
    <div class="comments">
      <%= nested_li(@sketchbook_comments) do |comment| %>
        <% 
-        comment.comment
+        comment.comment #what goes in <li> tag
        %>
      <% end %>
-     </div>
+   </div>
 
-In your helper put:
+In your helper (based on the each_with_level class method) put:
 
  def nested_li(objects)
    output = ""
