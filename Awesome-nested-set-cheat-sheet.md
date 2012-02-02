@@ -36,6 +36,7 @@ end
 **Class methods**
 Category.root 	the first root node<br>
 Category.roots 	all root nodes<br>
+
 **Instance methods<br>**
 my_cat.root 	root for this node.<br>
 my_cat.level 	the level of this object in the tree. root = 0<br>
@@ -48,6 +49,7 @@ my_cat.self_and_siblings 	array of brothers and sisters (all at that level), inc
 my_cat.descendants 	array of all children, childrens’ children, etc., excluding self.<br>
 my_cat.self_and_descendants 	array of all children, childrens’ children, etc., including self.<br>
 my_cat.leaves 	array of all descendants that have no children.<br>
+
 **Instance methods: Predicates (these don’t need to hit the DB to respond)<br>**
 my_cat.root? 	true if this is a root node<br>
 my_cat.child? 	true if this is a child node. It has a parent.<br>
