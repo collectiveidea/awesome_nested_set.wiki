@@ -1,20 +1,20 @@
-Basic Usage
+## Basic Usage
 
-Create a root node:
+**Create a root node:**
 
 science = Category.create!(:name => 'Science')
 
-Put a new thing inside this root node:
+**Put a new thing inside this root node:**
 
 physics = Category.create!(:name => 'Physics')
 physics.move_to_child_of(science)
 
-Put another thing inside the “physics” node:
+**Put another thing inside the “physics” node:**
 
 gravity = Category.create!(:name => ‘Gravity’)
 gravity.move_to_child_of(physics)
 
-Reload the root node:
+**Reload the root node:**
 
 science.reload
 
@@ -24,7 +24,7 @@ Now you should have something that resembles this:
   '-- physics
       '-- gravity
 
-Advanced Usage
+## Advanced Usage
 
 Accessing levels without a hit to the db:
 
@@ -32,11 +32,11 @@ Category.each_with_level(Category.root.self_and_descendants) do |category, level
   ...
 end
 
-Accessing Data
+**Accessing Data**
 Class methods
-Category.root 	the first root node
-Category.roots 	all root nodes
-Instance methods
+Category.root 	the first root node<br>
+Category.roots 	all root nodes<br>
+Instance methods<br>
 my_cat.root 	root for this node.
 my_cat.level 	the level of this object in the tree. root = 0
 my_cat.parent 	the node’s immediate parent
