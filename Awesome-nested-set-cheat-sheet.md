@@ -33,7 +33,7 @@ Category.each_with_level(Category.root.self_and_descendants) do |category, level
 end
 
 **Accessing Data**
-**Class methods**
+**Class methods**<br>
 Category.root 	the first root node<br>
 Category.roots 	all root nodes<br>
 
