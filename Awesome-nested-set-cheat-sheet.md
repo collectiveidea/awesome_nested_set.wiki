@@ -7,12 +7,12 @@ science = Category.create!(:name => 'Science')
 
 **Put a new thing inside this root node:**
 
-physics = Category.create!(:name => 'Physics')
+physics = Category.create!(:name => 'Physics')<br>
 physics.move_to_child_of(science)
 
 **Put another thing inside the “physics” node:**
 
-gravity = Category.create!(:name => ‘Gravity’)
+gravity = Category.create!(:name => ‘Gravity’)<br>
 gravity.move_to_child_of(physics)
 
 **Reload the root node:**
@@ -21,9 +21,9 @@ science.reload
 
 Now you should have something that resembles this:
 
-- science
-  '-- physics
-      '-- gravity
+science<br>
+&nbsp;&nbsp;  '-- physics<br>
+&nbsp;&nbsp;&nbsp;&nbsp;      '-- gravity
 
 ## Advanced Usage
 
