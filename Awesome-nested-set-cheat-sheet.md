@@ -1,4 +1,4 @@
-(Based on <a href="http://beardendesigns.com/blogs/permalink/56">Bear Den Design’s post</a>)
+(Based on <a href="http://beardendesigns.com/blogs/permalink/56">Bear Den Design's post</a>)
 ## Basic Usage
 
 **Create a root node:**
@@ -59,18 +59,18 @@ Category.roots  all root nodes
 ```text
 my_cat.root                  root for this node
 my_cat.level                 the level of this object in the tree (e.g. root = 0)
-my_cat.parent                the node’s immediate parent
+my_cat.parent                the node's immediate parent
 my_cat.children              array of immediate children (just those in the next level)
-my_cat.ancestors             array of all parents, parents’ parents, etc, excluding self
-my_cat.self_and_ancestors    array of all parents, parents’ parents, etc, including self
+my_cat.ancestors             array of all parents, parents' parents, etc, excluding self
+my_cat.self_and_ancestors    array of all parents, parents' parents, etc, including self
 my_cat.siblings              array of brothers and sisters (all at that level), excluding self
 my_cat.self_and_siblings     array of brothers and sisters (all at that level), including self
-my_cat.descendants           array of all children, childrens’ children, etc., excluding self
-my_cat.self_and_descendants  array of all children, childrens’ children, etc., including self
+my_cat.descendants           array of all children, children's children, etc., excluding self
+my_cat.self_and_descendants  array of all children, children's children, etc., including self
 my_cat.leaves                array of all descendants that have no children
 ```
 
-**Instance methods: Predicates (these don’t need to hit the DB to respond)**
+**Instance methods: Predicates (these don't need to hit the DB to respond)**
 
 ```text
 my_cat.root?                         true if this is a root node
