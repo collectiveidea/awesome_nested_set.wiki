@@ -3,50 +3,53 @@ There isn't any helper that generates nested <ul>, <li> tags for you, but you ca
 
 In your controller:
 
-   def index
-     #one hit to DB, brings back all associated comments
-     @sketchbook_comments = @artist.sketchbook_comments.order('lft ASC')
-   end
- 
+```ruby
+def index
+  #one hit to DB, brings back all associated comments
+  @sketchbook_comments = @artist.sketchbook_comments.order('lft ASC')
+end
+```
 In your view, use nested_li helper which generates <ul> and <li> tags for you:
 
-   <div class="comments">
-     <%= nested_li(@sketchbook_comments) do |comment| %>
-       <% 
-        comment.comment #what goes in <li> tag
-       %>
-     <% end %>
-   </div>
+```erb
+<div class="comments">
+  <%= nested_li(@sketchbook_comments) do |comment| %>
+    <% 
+      comment.comment #what goes in <li> tag
+    %>
+  <% end %>
+</div>
+```
 
 In your helper (based on the each_with_level class method) put:
 
- def nested_li(objects)
-   output = ""
-   output += "<ul>"
-   path = [nil]
-   objects.each do |o|
-     if o.parent_id != path.last
-       # we are on a new level, did we decent or ascent?
-       if path.include?(o.parent_id)
-         # remove wrong wrong tailing paths elements
-         while path.last != o.parent_id
-           path.pop
-           output += "\n</ul>"
-         end
-       else
-         path << o.parent_id
-         output += "\n<ul>"
-       end
-     end
-     output += "\n<li>#{yield o}</li>"
-   end
-   #pop off unfinished paths elements
-   while path.length > 1
-     path.pop
-     output += "\n</ul>"
-   end
-   output += "\n</ul>"
-   return output.html_safe
- end
-
-
+```ruby
+def nested_li(objects)
+  output = ""
+  output += "<ul>"
+  path = [nil]
+  objects.each do |o|
+    if o.parent_id != path.last
+      # we are on a new level, did we decent or ascent?
+      if path.include?(o.parent_id)
+        # remove wrong wrong tailing paths elements
+        while path.last != o.parent_id
+          path.pop
+          output += "\n</ul>"
+        end
+      else
+        path << o.parent_id
+        output += "\n<ul>"
+      end
+    end
+    output += "\n<li>#{yield o}</li>"
+  end
+  #pop off unfinished paths elements
+  while path.length > 1
+    path.pop
+    output += "\n</ul>"
+  end
+  output += "\n</ul>"
+  return output.html_safe
+end
+```
