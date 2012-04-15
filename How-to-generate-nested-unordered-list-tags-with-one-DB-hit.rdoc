@@ -23,32 +23,35 @@ In your helper (based on the each_with_level class method) put:
 
 ```ruby
 def nested_li(objects, &block)
-  output = ""
-  output += "<ul>"
+  objects = objects.order(:lft) if objects.is_a? Class
+
+  return '' if objects.size == 0
+
+  output = '<ul><li>'
   path = [nil]
-  objects.each do |o|
+
+  objects.each_with_index do |o, i|
     if o.parent_id != path.last
-      # we are on a new level, did we decent or ascent?
+      # We are on a new level, did we decend or ascend?
       if path.include?(o.parent_id)
-        # remove wrong wrong tailing paths elements
+        # Remove wrong wrong tailing paths elements
         while path.last != o.parent_id
           path.pop
-          output += "\n</ul>"
+          output << '</li></ul>'
         end
+        output << '</li><li>'
       else
         path << o.parent_id
-        output += "\n<ul>"
+        output << '<ul><li>'
       end
+    elsif i != 0
+      output << '</li><li>'
     end
-    output += "\n<li>#{capture(o, &block)}</li>"
+    output << capture(o, path.size - 1, &block)
   end
-  #pop off unfinished paths elements
-  while path.length > 1
-    path.pop
-    output += "\n</ul>"
-  end
-  output += "\n</ul>"
-  return output.html_safe
+
+  output << '</li></ul>' * path.length
+  output.html_safe
 end
 ```
 
@@ -56,8 +59,15 @@ To sort the list first add this helper as well:
 
 ```ruby
 def sorted_nested_li(objects, order, &block)
+  nested_li sort_list(objects, order), &block
+end
 
-  # Partition the results
+private
+
+def sort_list(objects, order)
+  objects = objects.order(:lft) if objects.is_a? Class
+
+ # Partition the results
   children_of = {}
   objects.each do |o|
     children_of[ o.parent_id ] ||= []
@@ -73,12 +83,9 @@ def sorted_nested_li(objects, order, &block)
   results = []
   recombine_lists(results, children_of, nil)
 
-  # Now generate a nested list as before
-  return nested_li(results, &block)
-
+  results
 end
 
-private
 def recombine_lists(results, children_of, parent_id)
   if children_of[parent_id]
     children_of[parent_id].each do |o|
