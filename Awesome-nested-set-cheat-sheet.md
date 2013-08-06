@@ -1,4 +1,3 @@
-(Based on <a href="http://beardendesigns.com/blogs/permalink/56">Bear Den Design's post</a>)
 ## Basic Usage
 
 **Create a root node:**
