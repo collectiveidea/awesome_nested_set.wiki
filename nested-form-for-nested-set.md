@@ -6,37 +6,42 @@ Here is how I do that:
 
 model
 
-     class Category < ActiveRecord::Base
-       acts_as_nested_set
-       accepts_nested_attributes_for :children
-     end
+```ruby
+class Category < ActiveRecord::Base
+  acts_as_nested_set
+  accepts_nested_attributes_for :children
+end
+```
 
 controller
 
-     class CategoriesController < InheritedResources::Base
-       def new
-         @category = Category.new
-         3.times { @category.children.build(:name => "test") }
-       end
-     end
+```ruby
+class CategoriesController < InheritedResources::Base
+  def new
+    @category = Category.new
+    3.times { @category.children.build(:name => "test") }
+  end
+end
+```
 
 My form
 
-    = form_for @category do |f|
-    	.field
-    		= f.label :name
-    		= f.text_field :name
-    
-    	%p Sub categories
-    	- @category.children.each do |sub|
-    		= f.fields_for :children, sub do |child|
-    			= child.label :name
-    			= child.text_field :name
-    			%br
-    
-    	.actions
-    		= f.submit 'Save'
+```ruby
+= form_for @category do |f|
+  .field
+    = f.label :name
+    = f.text_field :name
 
+  %p Sub categories
+  - @category.children.each do |sub|
+    = f.fields_for :children, sub do |child|
+      = child.label :name
+      = child.text_field :name
+      %br
+
+  .actions
+    = f.submit 'Save'
+```
 
 You can further adapt this with jQuery to make it easy to add/remove new entries, this is covered by Ryan in his Railscast.
 
