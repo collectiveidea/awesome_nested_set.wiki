@@ -34,7 +34,7 @@ end
 Then anywhere you want: 
 
 ```ruby
-Category.preload_tree.all.each do |cat_root|
+Category.roots.preload_tree.each do |cat_root|
   category.children.each do |cat_level1|
     cat_level1.children.each ...
   end
