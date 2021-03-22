@@ -20,6 +20,8 @@ class Category < ActiveRecord::Base
     max_depth = Category.unscoped.maximum(:depth)
     actual_depth ||= self.minimum(:depth)
 
+    return self if max_depth.nil? || actual_depth.nil?
+
     preloading = :children
 
     (max_depth - actual_depth).times do |i|
