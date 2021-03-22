@@ -24,7 +24,7 @@ class Category < ActiveRecord::Base
 
     preloading = :children
 
-    (max_depth - actual_depth).times do |i|
+    (max_depth - actual_depth).times do
       preloading = {children: preloading} # you can include some other preloads here, if you want, like this: [preloading, :articles]
     end
 
