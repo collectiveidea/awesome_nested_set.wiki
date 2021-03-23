@@ -17,7 +17,7 @@ class Category < ActiveRecord::Base
 
   def self.preload_tree(actual_depth=nil)
     # get max_depth
-    max_depth = Category.unscoped.maximum(:depth) || 0
+    max_depth = Category.unscoped.maximum(:depth)
     actual_depth ||= self.minimum(:depth)
 
     return self.all if max_depth.nil? || actual_depth.nil?
