@@ -1,8 +1,9 @@
 Awesome nested set is great to use with [cocoon](https://github.com/nathanvda/cocoon) as you can create as many fields as you need and also remove them.
-Cocoon uses JQuery but you can use vanilla js with this [cocoon-js-vanilla] (https://www.npmjs.com/package/cocoon-js-vanilla#cocoon-js-vanilla)
+Cocoon uses JQuery but you can use vanilla js with this [cocoon-js-vanilla](https://www.npmjs.com/package/cocoon-js-vanilla#cocoon-js-vanilla)
 
 Basic Example of how it works:
 
+Category model
 ```ruby
 class Category < ApplicationRecord
   acts_as_nested_set(dependent: :destroy)
@@ -10,8 +11,8 @@ class Category < ApplicationRecord
 end
 ```
 
+app/views/categories/new.html.erb
 ```ruby
-<!-- app/views/categories/new.html.erb -->
 <%= form_with(model: @category) do |form| %>
   <%= form.label :name %>
   <%= form.text_field :name %>
@@ -29,8 +30,9 @@ end
   <%= form.submit %>
 <% end %>
 ```
+
+app/views/categories/_subcategory_fields.html.erb
 ```ruby
-<!-- app/views/categories/_subcategory_fields.html.erb -->
 <div class="nested-fields">
   <%= f.label :name %>
   <%= f.text_field :name %>
