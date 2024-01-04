@@ -12,7 +12,7 @@ end
 ```
 
 app/views/categories/new.html.erb
-```ruby
+```
 <%= form_with(model: @category) do |form| %>
   <%= form.label :name %>
   <%= form.text_field :name %>
@@ -32,7 +32,7 @@ app/views/categories/new.html.erb
 ```
 
 app/views/categories/_subcategory_fields.html.erb
-```ruby
+```
 <div class="nested-fields">
   <%= f.label :name %>
   <%= f.text_field :name %>
