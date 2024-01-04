@@ -10,6 +10,7 @@ class Category < ApplicationRecord
 end
 ```
 
+```ruby
 <!-- app/views/categories/new.html.erb -->
 <%= form_with(model: @category) do |form| %>
   <%= form.label :name %>
@@ -27,12 +28,12 @@ end
 
   <%= form.submit %>
 <% end %>
-
+```
+```ruby
 <!-- app/views/categories/_subcategory_fields.html.erb -->
 <div class="nested-fields">
   <%= f.label :name %>
   <%= f.text_field :name %>
   <%= link_to_remove_association "Remove Subcategory", f %>
 </div>
-
-
+```
