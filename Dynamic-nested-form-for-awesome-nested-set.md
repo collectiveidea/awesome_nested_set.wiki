@@ -3,10 +3,12 @@ Cocoon uses JQuery but you can use vanilla js with this [cocoon-js-vanilla] (htt
 
 Basic Example of how it works:
 
+```ruby
 class Category < ApplicationRecord
   acts_as_nested_set(dependent: :destroy)
   has_many :subcategories, class_name: "Category", foreign_key: "parent_id"
 end
+```
 
 <!-- app/views/categories/new.html.erb -->
 <%= form_with(model: @category) do |form| %>
